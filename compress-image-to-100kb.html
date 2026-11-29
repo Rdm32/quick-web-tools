@@ -462,7 +462,7 @@
                 >
             </div>
 
-            <div id="workspace" class="workspace" style="display:none">
+            <div id="workspace" class="workspace">
                 <div class="settings">
                     <div>
                         <label for="targetInput">Target file size (KB)</label>
@@ -746,7 +746,7 @@
             });
             if (files.length === 0) {
                 showMessage("Please choose a JPG, PNG, or WebP image up to 20 MB.");
-                workspace.style.display = "none";
+                workspace.classList.remove("visible");
                 return;
             }
             if (rejected > 0) {
@@ -754,7 +754,7 @@
             } else {
                 showMessage("");
             }
-            workspace.style.display = "";
+            workspace.classList.add("visible");
             renderRows();
         }
 
