@@ -464,6 +464,18 @@
 
                     <a
                         class="tool-card"
+                        id="priceListCard"
+                        href="/price-list-maker-en?from=home"
+                        data-search="mobile price list maker price list template price list generator menu maker menu template shop product catalog price sheet pricing png wechat fruit shop fruit stand bakery menu florist flower shop cafe menu café menu 微信价目表 微信菜单 菜单制作 门店价目表 价格表 报价单 水果店价目表 烘焙价目表 花店价目表 咖啡店菜单"
+                    >
+                        <span class="tool-icon">🏷️</span>
+                        <h3>Price List Maker</h3>
+                        <p>Turn your shop’s prices into a menu image to share with customers.</p>
+                        <span class="open-tool">Open tool →</span>
+                    </a>
+
+                    <a
+                        class="tool-card"
                         href="case-converter.html"
                         data-search="case converter uppercase lowercase title camel snake kebab text"
                     >
@@ -782,17 +794,6 @@
 
                     <a
                         class="tool-card"
-                        href="price-list-maker.html?lang=en&amp;from=home"
-                        data-search="mobile price list maker menu shop product catalog price sheet pricing png wechat 价目表 微信 菜单 报价单"
-                    >
-                        <span class="tool-icon">🏷️</span>
-                        <h3>Price List Maker</h3>
-                        <p>Turn your shop’s prices into a menu image to share with customers.</p>
-                        <span class="open-tool">Open tool →</span>
-                    </a>
-
-                    <a
-                        class="tool-card"
                         href="compress-image-to-100kb.html"
                         data-search="compress image to 100kb reduce photo size target kb jpg png webp"
                     >
@@ -851,6 +852,7 @@
     <script>
         const searchInput = document.getElementById("searchInput");
         const toolCards = document.querySelectorAll(".tool-card");
+        const priceListCard = document.getElementById("priceListCard");
         const toolCount = document.getElementById("toolCount");
         const noResults = document.getElementById("noResults");
         const themeButton = document.getElementById("themeButton");
@@ -859,6 +861,12 @@
 
         function searchTools() {
             const searchTerm = searchInput.value.trim().toLowerCase();
+            const useChinese = searchTerm
+                ? /[\u3400-\u9fff]/.test(searchTerm)
+                : /^zh(?:-|$)/i.test(navigator.language);
+            priceListCard.href = useChinese
+                ? "/price-list-maker?from=home"
+                : "/price-list-maker-en?from=home";
             let visibleCount = 0;
 
             toolCards.forEach(function (card) {
