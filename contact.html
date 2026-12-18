@@ -39,6 +39,19 @@
     button:hover { background: var(--accent-hover); }
     button.theme { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 8px 14px; white-space: nowrap; }
     button.theme:hover { background: var(--soft); }
+    .samples { margin-top:24px; padding:20px; background:var(--soft); border-radius:10px; }
+    .samples h2 { margin:0; font-size:20px; line-height:1.35; }
+    .samples p { margin:8px 0 14px; }
+    .samples span { display:flex; gap:10px; flex-wrap:wrap; }
+    .samples a { color:#12543b; font-weight:600; padding:8px 13px; border-radius:7px; background:white; }
+    .samples a:first-child { color:white; background:#126146; }
+    @media(max-width:520px) {
+      body { padding:10px; }
+      .box { margin:8px auto; padding:18px; }
+      h1 {font-size:24px}
+      .mail, .samples {padding:14px}
+      .mail a {font-size:16px}
+    }
     .nav { margin-top: 30px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 14px; line-height: 2; }
     .nav a { margin-right: 14px; }
   </style>
@@ -56,6 +69,15 @@
       <a id="mailLink" href="mailto:rendemiao70@gmail.com">rendemiao70@gmail.com</a>
       <button id="copyBtn" onclick="copyEmail()">Copy email</button>
     </div>
+
+    <section class="samples" aria-labelledby="sample-heading">
+      <h2 id="sample-heading">Need a menu or price list for your shop?</h2>
+      <p>Send your shop name and up to three items with sizes and prices for a free sample. A full list costs CNY 39 for up to 20 items, including one revision, a PNG and an editable copy.</p>
+      <span>
+        <a href="/price-list-maker-en?from=contact#request">Request a free sample</a>
+        <a href="/price-list-maker?from=contact#request" lang="zh-CN">免费试排 3 款商品</a>
+      </span>
+    </section>
 
     <h2>What you can write to us about</h2>
     <ul>

@@ -45,6 +45,36 @@ function illustration(c, type, x, y, size) {
     line('M40 155L60 177M48 143L81 176M99 115L116 147M198 109L182 141M200 76L180 98M227 158L252 134M238 162L257 141M206 143L218 124M261 171L275 189',warm,4);
     for(let i=0;i<13;i++)oval(111+i*6,63+i*7%53,2,4,i%2?light:crust,-.6);
     oval(60,219,5,4,warm);oval(236,222,5,3,warm);
+  } else if(type===3){
+    const glaze='#247066',shade='#123f3c',mint='#80bbab',cream='#fff4d7';
+    // Steam, stoneware saucer, handle and cup.
+    line('M109 69C83 46 118 38 106 18M146 64C126 46 159 33 146 12M178 66Q166 54 183 35','#bd8267',6);
+    oval(145,236,131,20,'#49362426');
+    oval(143,221,132,29,shade);
+    oval(143,215,132,28,mint);
+    oval(142,213,114,22,glaze);
+    oval(140,212,86,15,shade);
+    line('M217 130C305 75 304 188 209 177',shade,24);
+    line('M217 125C305 70 304 183 209 172',glaze,17);
+    line('M245 112Q268 104 277 123',mint,4);
+    shape('M35 108C42 183 64 222 137 222C206 222 232 188 237 108Z',shade);
+    shape('M35 108Q44 212 131 212Q200 212 212 118Z',glaze);
+    line('M57 148Q62 174 85 190',mint,7);
+    oval(136,108,103,42,shade);
+    oval(136,105,101,40,cream);
+    oval(136,106,92,33,'#844722');
+    oval(136,107,84,29,'#c67536');
+    // Rosetta foam drawn in the plane of the coffee.
+    c.save();c.translate(136,107);c.scale(1,.44);c.rotate(-.25);
+    shape('M0 54C-17 43-70 15-58-14Q-51-29-40-21Q-46 5 0 28Q46 5 40-21Q51-29 58-14C70 15 17 43 0 54M0 15C-14 7-42-8-29-30Q-25-38-13-35Q-15-20 0-11Q15-20 13-35Q25-38 29-30C42-8 14 7 0 15M0-23Q-21-42 0-54Q21-42 0-23',cream);
+    line('M0-6L0 63',cream,5);
+    c.restore();
+    for(const [xx,yy,angle] of [[35,219,-.9],[71,244,.38],[244,236,-.6]]){
+      c.save();c.translate(xx,yy);c.rotate(angle);
+      oval(0,0,17,11,'#67361f');oval(0,-2,16,9,'#91502a');
+      line('M-15 0C-5-9 6 8 15-1','#502a19',3);
+      c.restore();
+    }
   } else {
     line('M189 241L110 65M177 228L235 118M171 215L44 130M165 204L179 71','#336345',5);
     shape('M173 208Q158 103 288 95Q248 194 173 208M143 186Q49 207 14 134Q90 115 143 186M181 228Q244 171 282 199Q239 248 181 228','#386648');
@@ -60,7 +90,8 @@ function illustration(c, type, x, y, size) {
 const colors=[
   ['#fff9e9','#154d35','#e55916','#d1d8ac','#f3efd2'],
   ['#fff1d9','#692a18','#a34918','#dbc0a1','#f8e2bf'],
-  ['#fff0f1','#762944','#ac3855','#e5bcc2','#fbe1e8']
+  ['#fff0f1','#762944','#ac3855','#e5bcc2','#fbe1e8'],
+  ['#f8f6ee','#143d37','#a84220','#b3c8bb','#e4efe8']
 ];
 function poster(c,d) {
   const [paper,ink,accent,rule,tint]=colors[d.theme];
@@ -118,14 +149,18 @@ const samples={
     ['麦穗面包房','出炉清单','当天现烤  ·  整条吐司请提前一天预订',[
       ['黄油可颂','1 个','15'],['海盐卷','2 个','16'],['北海道吐司','450 g','26'],['蔓越莓司康','1 个','12'],['碱水面包','1 个','13']]],
     ['山野花事','本周花单','花材随季节变化  ·  花束请提前两天预订',[
-      ['白色洋桔梗','5 枝','36'],['香槟玫瑰','10 枝','59'],['粉色郁金香','10 枝','65'],['尤加利叶','1 扎','18'],['当季混搭花束','1 束','128']]]
+      ['白色洋桔梗','5 枝','36'],['香槟玫瑰','10 枝','59'],['粉色郁金香','10 枝','65'],['尤加利叶','1 扎','18'],['当季混搭花束','1 束','128']]],
+    ['初光咖啡','咖啡菜单','可选燕麦奶  ·  每日营业 8:00–18:00',[
+      ['意式浓缩','60 ml','16'],['澳式黑咖啡','240 ml','20'],['馥芮白','180 ml','25'],['枫糖拿铁','300 ml','29'],['招牌冷萃','350 ml','26']]]
   ],en:[
     ['Orchard Market','Fresh fruit','Order by 5 pm for pickup tomorrow.',[
       ['Navel oranges','2 lb','6.90'],['Strawberries','1 lb','5.50'],['Blueberries','1 pint','4.80'],['Fuji apples','3 lb','7.50'],['Golden kiwi','4 pcs','6.25']]],
     ['Little Loaf','Daily bakes','Fresh from the oven   •   Preorder loaves a day ahead.',[
       ['Butter croissant','1 pc','4'],['Sea salt rolls','2 pcs','5'],['Milk bread','1 loaf','8'],['Cranberry scone','1 pc','4.50'],['Soft pretzel','1 pc','3.50']]],
     ['Meadow Flowers','In bloom','Allow two days for custom bouquets.',[
-      ['Lisianthus','5 stems','14'],['Garden roses','10 stems','25'],['Pink tulips','10 stems','18'],['Eucalyptus','1 bunch','9'],['Seasonal mix','1 bouquet','45']]]
+      ['Lisianthus','5 stems','14'],['Garden roses','10 stems','25'],['Pink tulips','10 stems','18'],['Eucalyptus','1 bunch','9'],['Seasonal mix','1 bouquet','45']]],
+    ['Daybreak Café','Coffee menu','Oat milk available   •   Open daily 8 am–6 pm',[
+      ['Espresso','2 oz','3.00'],['Long black','8 oz','3.50'],['Flat white','6 oz','4.25'],['Maple latte','10 oz','5.50'],['House cold brew','12 oz','4.50']]]
   ]
 };
 const en={
@@ -141,6 +176,7 @@ const en={
   "fruit": "Fruit",
   "bake": "Bakery",
   "bloom": "Floral",
+  "cafe": "Café",
   "brand": "Shop name",
   "heading": "List title",
   "items": "Items",
@@ -165,7 +201,7 @@ const en={
   "request": "Free 3-item sample",
   "tips": "How to make a price list",
   "q1": "Can I paste items from Excel or Google Sheets?",
-  "a1": "Choose a fruit, bakery or florist template and enter your shop name. Copy the item, size and price columns into Paste from sheet. For a bakery menu, try “Butter croissant,1 pc,4.50”. Add your logo and check each price and unit before sharing.",
+  "a1": "Choose a fruit, bakery, florist or café template and enter your shop name. Copy the item, size and price columns into Paste from sheet. For a bakery menu, try “Butter croissant,1 pc,4.50”. Add your logo and check each price and unit before sharing.",
   "q2": "How do I print my menu or update it later?",
   "a2": "Choose Print or save PDF and select a printer or PDF destination if your browser supports it. Save an editable HTML copy for future price changes. Open that file in a desktop browser to make updates, then save the new version.",
   "q3": "What is included in the free tool and the custom service?",
@@ -184,6 +220,7 @@ const labels={
   "fruit": "鲜果",
   "bake": "烘焙",
   "bloom": "花艺",
+  "cafe": "咖啡",
   "logo": "使用店标",
   "removeLogo": "恢复插画",
   "brand": "店铺名称",
@@ -206,7 +243,7 @@ const labels={
   "cafeExample": "查看咖啡店菜单样稿（虚构示例，A4 PDF）",
   "tips": "价目表制作指南",
   "q1": "怎样把表格变成微信价目表？",
-  "a1": "在「编辑内容」中选择鲜果、烘焙或花艺，填写店名。用「从表格粘贴」导入品名、规格、单价三列，例如“黄油可颂,1个,15”。有店标时可替换插画，导出前先在预览中核对单价和计价单位。",
+  "a1": "在「编辑内容」中选择鲜果、烘焙、花艺或咖啡风格，填写店名。用「从表格粘贴」导入品名、规格、单价三列，例如“黄油可颂,1个,15”。有店标时可替换插画，导出前先在预览中核对单价和计价单位。",
   "q2": "如何打印菜单或以后再改价？",
   "a2": "用「打印或存为 PDF」打开系统打印窗口，浏览器支持时可保存为 PDF。下次改价请保留可编辑版 HTML，用电脑浏览器打开后修改并再次保存。微信里可长按保存高清图。",
   "q3": "自助制作和代做各包括什么？",
@@ -216,12 +253,13 @@ const labels={
 };
 function fresh(lang,theme){
   const [shop,title,note,items]=samples[lang][theme];
-  return {lang,theme,shop,title,note,items:items.map(r=>r.slice()),currency:lang==='zh'?'¥':'$'};
+  return {lang,theme,shop,title,note,items:items.map(r=>r.slice()),currency:lang==='zh'?'¥':'$',
+    demoShop:shop,demoNames:items.map(r=>r[0])};
 }
 const starter=JSON.parse($('seed').textContent);
 const route=new URLSearchParams(location.search);
 const lang=route.get('lang') || document.documentElement.lang;
-const theme=['fruit','bakery','flowers'].indexOf(route.get('template'));
+const theme=['fruit','bakery','flowers','cafe'].indexOf(route.get('template'));
 let d=starter||fresh(lang==='en'?'en':'zh',Math.max(0,theme));
 let touched=!!starter;
 const pristine=document.documentElement.cloneNode(true);
@@ -343,7 +381,7 @@ $('reset').onclick=()=>{
   const box=show(t('载入示例商品','Load a sample'));
   addEl(box,'p',t('会替换当前店名、商品和备注。仅更换插画配色，可直接点选页面上的风格。','This replaces your shop details, items and note. Use the style buttons instead to change only the design after editing.'));
   const bar=addEl(box,'div','','dialogActions');
-  [0,1,2].forEach(i=>modalButton(bar,samples[d.lang][i][0],()=>{
+  samples[d.lang].forEach(([shop],i)=>modalButton(bar,shop,()=>{
     d=fresh(d.lang,i);touched=false;render();$('modal').close();
   },i===d.theme));
 };
@@ -376,9 +414,14 @@ $('paste').onclick=()=>{
   ta.placeholder=t('商品名称,规格,单价\n青提,1 斤,19.9\n脐橙,5 斤,32','Item,Size,Price\nGrapes,1 lb,5.90\nOranges,2 lb,8');
   const warn=addEl(box,'p','','warn');warn.setAttribute('role','alert');
   const bar=addEl(box,'div','','dialogActions');
-  modalButton(bar,t('填入示例','Try example'),()=>{ta.value=ta.placeholder;warn.textContent=''},false);
+  let usedExample=false;
+  modalButton(bar,t('填入示例','Try example'),()=>{usedExample=true;ta.value=ta.placeholder;warn.textContent=''},false);
   modalButton(bar,t('替换商品清单','Replace items'),()=>{
-    try{d.items=parseRows(ta.value);touched=true;render();$('modal').close()}
+    try{
+      d.items=parseRows(ta.value);
+      d.demoNames=usedExample?parseRows(ta.placeholder).map(r=>r[0]):[];
+      touched=true;render();$('modal').close();
+    }
     catch(e){warn.textContent=e.message}
   });ta.focus();
 };
@@ -471,13 +514,15 @@ $('printPage').onclick=()=>{
   window.print();
 };
 
+// The request stays in this tab only. It is never included in the saved menu.
+let pendingRequest=null;
 function requestSample() {
   const box=show(t('免费试排 3 款商品','Free sample for 3 items'));
   const address='rendemiao70+pricelist'+'@'+'gmail.com';
   const source=new URLSearchParams(location.search).get('from');
   const tag=['home','qr','resize','invoice','poster','contact'].includes(source)?source:'direct';
   const subject=t('Web Tool Grove 价目表试排','Web Tool Grove price list sample')+' ['+tag+']';
-  addEl(box,'p',t('用下面的模板写邮件。只发能公开的商品资料，别填密码、付款信息或客户名单。','Send only public product details. Leave out passwords, payment information and customer data.'));
+  addEl(box,'p',t('只填写可公开的店铺和商品信息。关闭弹窗会保留草稿，刷新页面后清除。','Only enter public shop and item details. Your draft stays here until you reload or leave this page.'));
   function copyBtn(parent,label,read,select){
     const btn=modalButton(parent,label,async()=>{
       try{
@@ -501,38 +546,46 @@ function requestSample() {
     b.className='plain';
   }
   copyLine(t('收件邮箱','To'),address,t('复制地址','Copy email'),'mail');
-  copyLine(t('邮件主题','Subject'),subject,t('复制主题','Copy subject'),'subject');
   const fill=addEl(box,'div','','fillRow');
   const label=addEl(fill,'label',t('试排需求','Your request'));label.htmlFor='requestBody';
   const draft=addEl(box,'textarea');draft.id='requestBody';draft.maxLength=900;
-  const firstLine='[WTG-SAMPLE] '+subject+'\n';
-  function body(rows){
+  const firstLine='[WTG-SAMPLE] ['+tag+']\n';
+  function body(rows,total){
     const used=rows.length>0;
     const entries=used?rows.map((r,i)=>(i+1)+'. '+r[0]+(r[1]?' / '+r[1]:'')+' / '+d.currency+r[2]).join('\n'):'1. \n2. \n3. ';
-    return firstLine+t('店名：','Shop: ')+(used?d.shop:'')+'\n'+
+    return firstLine+t('店名：','Shop: ')+(used && d.shop.trim()!==d.demoShop?d.shop.trim():'')+'\n'+
       t('风格：','Style: ')+document.querySelector('[data-theme="'+d.theme+'"] span').textContent+'\n'+
       t('商品、规格、单价：','Items, sizes and prices: ')+'\n'+entries+'\n'+
-      t('商品总数：','Total item count: ')+(used?d.items.length:'');
+      t('商品总数：','Total item count: ')+(used?total:'');
   }
-  let original=body([]);draft.value=original;
+  let original=body([],0);
+  draft.value=pendingRequest??original;
+  draft.oninput=()=>{pendingRequest=draft.value===original?null:draft.value};
   const warn=addEl(box,'p','','warn');warn.id='sampleError';warn.setAttribute('role','status');
-  const include=modalButton(fill,t('带入店名和前 3 款','Use first 3 items'),()=>{
-    const rows=d.items.slice(0,3);
+  const include=modalButton(fill,t('带入已填商品（最多 3 款）','Use up to 3 of my items'),()=>{
+    // Changing a logo or currency doesn't turn example products into real stock.
+    const own=d.items.filter(r=>r[0].trim() && !d.demoNames.includes(r[0].trim()));
+    const rows=own.slice(0,3);
+    if(!rows.length){
+      warn.textContent=t('已略过示例商品。请先填写自己的品名，或直接在上方输入需求。','Example items were skipped. Enter your own item names or type your request above.');return;
+    }
     if(!d.shop.trim()||rows.some(r=>!r[0].trim()||!isPrice(r[2]))){
       warn.textContent=t('请先核对店名、品名和价格，或在上方手动填写。','Check the name and prices or type your request above.');return;
     }
-    if(!touched){warn.textContent=t('当前是演示商品，请先编辑或在上方填写自己的商品。','These are examples. Edit the list first or type your own items above.');return}
     if(draft.value!==original&&!confirm(t('要替换手写的需求吗？','Replace your typed request?')))return;
-    original=body(rows);draft.value=original;
-    warn.textContent=t('已带入 '+rows.length+' 款。请核对，尚未发送。',rows.length+' items added. Review before sending.');
+    draft.value=body(rows,own.length);pendingRequest=draft.value;
+    const shopHint=d.shop.trim()===d.demoShop?t('请补上店名。','Add your shop name. '):'';
+    warn.textContent=shopHint+t('已带入 '+rows.length+' 款，自动略过示例。请核对后再发送。','Added '+rows.length+' of your items, excluding examples. Review before sending.');
+    draft.scrollTop=0;
   },false);include.className='plain';
-  addEl(box,'p',t('打开邮件后确认发送。若无法唤起，请复制地址、主题和需求，在邮箱中手动发送。','Review and send in your mail app. If it does not open, copy the address, subject and request into your email. '),'note');
+  addEl(box,'p',t('在邮件应用中确认发送。打不开时可复制需求和地址，使用下方主题自行发邮件。','Confirm in your mail app. If it doesn’t open, copy your request, the address and the subject below into your email.'),'note');
   const bar=addEl(box,'div','','dialogActions');
   const text=()=>draft.value.includes('[WTG-SAMPLE]')?draft.value:firstLine+draft.value;
   copyBtn(bar,t('复制需求','Copy request'),text,()=>{draft.value=text();draft.select()});
   modalButton(bar,t('打开邮件应用','Open email app'),()=>{
-    location.href='mailto:'+address+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text());
+    location.href='mailto:'+address.replace('+','%2B')+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text());
   });
+  copyLine(t('邮件主题','Subject'),subject,t('复制主题','Copy subject'),'subject');
 }
 $('start').onclick=requestSample;
 $('sampleTop').onclick=requestSample;
@@ -540,5 +593,6 @@ $('sampleTop').onclick=requestSample;
 setView(matchMedia('(max-width:850px)').matches?'view':'edit',false);
 render();
 if(d.logo && /^data:image\/png;base64,/.test(d.logo))changeLogo(null,d.logo);
+if(!starter && location.hash==='#request')requestSample();
 
 })();

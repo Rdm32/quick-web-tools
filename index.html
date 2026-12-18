@@ -466,7 +466,7 @@
                         class="tool-card"
                         id="priceListCard"
                         href="/price-list-maker-en?from=home"
-                        data-search="mobile price list maker price list template price list generator menu maker menu template shop product catalog price sheet pricing png wechat fruit shop fruit stand bakery menu florist flower shop cafe menu café menu 微信价目表 微信菜单 菜单制作 门店价目表 价格表 报价单 水果店价目表 烘焙价目表 花店价目表 咖啡店菜单"
+                        data-search="mobile price list maker price list template price list generator menu maker menu template shop product catalog price sheet pricing png wechat fruit shop fruit stand bakery menu florist flower shop cafe menu café menu coffee shop menu fresh fruit flowers floral 微信价目表 微信菜单 菜单制作 门店价目表 价格表 报价单 水果店价目表 烘焙价目表 花店价目表 咖啡店菜单 咖啡馆菜单 咖啡厅菜单 鲜果 花艺 面包店"
                     >
                         <span class="tool-icon">🏷️</span>
                         <h3>Price List Maker</h3>
@@ -864,15 +864,20 @@
             const useChinese = searchTerm
                 ? /[\u3400-\u9fff]/.test(searchTerm)
                 : /^zh(?:-|$)/i.test(navigator.language);
-            priceListCard.href = useChinese
-                ? "/price-list-maker?from=home"
-                : "/price-list-maker-en?from=home";
+            const template =
+                /咖啡|拿铁|冷萃|\b(?:caf[eé]s?|coffee|espresso|latte)(?![a-z])/.test(searchTerm) ? "cafe" :
+                /烘焙|面包|\b(?:baker(?:y|ies)?|bakes?|bread|pastr(?:y|ies))\b/.test(searchTerm) ? "bakery" :
+                /鲜花|花店|花艺|花束|\b(?:flowers?|floral|florists?)\b/.test(searchTerm) ? "flowers" :
+                /鲜果|水果|果铺|\bfruits?\b/.test(searchTerm) ? "fruit" : "";
+            const makerPath = useChinese ? "/price-list-maker" : "/price-list-maker-en";
+            priceListCard.href = makerPath + "?from=home" + (template ? "&template=" + template : "");
             let visibleCount = 0;
 
             toolCards.forEach(function (card) {
                 const searchableText = card.dataset.search.toLowerCase();
                 const title = card.querySelector("h3").textContent.toLowerCase();
                 const isMatch =
+                    (card === priceListCard && template !== "") ||
                     searchableText.includes(searchTerm) ||
                     title.includes(searchTerm);
 
